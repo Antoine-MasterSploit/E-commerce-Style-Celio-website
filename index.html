@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Website</title>
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+  <header>
+     <!-- Promo Stripe Bar -->
+<div class="promo-bar">
+  <div class="promo-bar__text">
+    Get 10% off with code <strong>RTN2020</strong>
+  </div>
+</div>
+
+<!-- Main Navigation Bar -->
+<div class="navbar">
+  <!-- Left: Brand -->
+  <a class="navbar__brand" href="#">
+    <span class="navbar__brand-mark">Cander</span>
+  </a>
+
+  <!-- Center: Search -->
+  <form class="navbar__search" role="search" aria-label="Site search">
+    <input type="search" placeholder="Search products…" aria-label="Search" />
+    <button type="submit" aria-label="Search">
+      <!-- magnifier -->
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M21 20l-5.6-5.6a7 7 0 10-1.4 1.4L20 21zM4 10a6 6 0 1112 0A6 6 0 014 10z"/>
+      </svg>
+    </button>
+  </form>
+
+  <!-- Right: Links + Actions -->
+  <div class="navbar__right">
+    <nav class="navbar__links" aria-label="Primary">
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">My Account</a>
+    </nav>
+
+    <label class="navbar__lang">
+      <span class="sr-only">Language</span>
+      <select aria-label="Language">
+        <option>EN</option>
+        <option>FR</option>
+        <option>ES</option>
+      </select>
+    </label>
+
+    <div class="navbar__actions">
+      <button class="btn--ghost">Sign in</button>
+      <button class="btn--primary">Sign up</button>
+      <button class="btn--icon" aria-label="Basket">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M7 18a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4zM3 3h2l2.4 10.1A3 3 0 0010.3 15H18a3 3 0 002.9-2.3l1.1-4.7A1 1 0 0021 6H7.2l-.4-2H3z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+</header>
+
+  <main>
+  <!-- Carousel -->
+<div class="carousel">
+  <div class="carousel__track">
+    <img src="1.png" alt="Slide 1">
+    <img src="2.png" alt="Slide 2">
+    <img src="3.png" alt="Slide 3">
+  </div>
+</div>
+
+<!-- Section Nouveautés -->
+<section class="section-intro">
+  <h2 class="section-intro__title">Découvrez la collection nouveauté&nbsp;!</h2>
+  <p class="section-intro__subtitle">
+    Les articles de qualité conçus avec respect des normes européennes&nbsp;
+  </p>
+</section>
+
+<!-- Barre de filtres produits -->
+<section class="filters" aria-label="Filtres des produits">
+  <form class="filters__form">
+
+    <!-- Taille -->
+    <div class="filters__field filters__field--small">
+      <label for="f-size">Taille</label>
+      <select id="f-size" name="size">
+        <option value="">Toutes</option>
+        <option>XS</option><option>S</option><option>M</option>
+        <option>L</option><option>XL</option><option>XXL</option>
+      </select>
+    </div>
+
+    <!-- Type d'article -->
+    <div class="filters__field filters__field--small">
+      <label for="f-type">Type d’article</label>
+      <select id="f-type" name="type">
+        <option value="">Tous</option>
+        <option>Chaussures</option>
+        <option>T-shirts</option>
+        <option>Chaussettes</option>
+        <option>Accessoires</option>
+      </select>
+    </div>
+
+    <!-- Prix -->
+    <div class="filters__field filters__field--price">
+      <label for="f-price">Prix (max)</label>
+       <div class="range-wrap"></div>
+      <input type="range" id="f-price" name="price" min="0" max="300" value="120" />
+      <output for="f-price" id="priceOutput">120€</output>
+       </div>
+    </div>
+
+    <!-- Étoiles -->
+    <div class="filters__field filters__field--small">
+      <label for="f-stars">Note</label>
+      <select id="f-stars" name="stars">
+        <option value="">Toutes</option>
+        <option>★ et plus</option>
+        <option>★★ et plus</option>
+        <option>★★★ et plus</option>
+        <option>★★★★ et plus</option>
+        <option>★★★★★</option>
+      </select>
+    </div>
+
+    <!-- Couleur -->
+    <div class="filters__field filters__field--small">
+  <label for="f-color">Couleur</label>
+  <select id="f-color" name="color">
+    <option value="">Toutes</option>
+    <option value="noir">Noir</option>
+    <option value="blanc">Blanc</option>
+    <option value="gris">Gris</option>
+    <option value="bleu">Bleu</option>
+    <option value="rouge">Rouge</option>
+  </select>
+</div>
+  
+  <!-- En stock uniquement (Oui / Non) -->
+<div class="filters__field filters__field--small">
+  <label for="f-stock">En stock</label>
+  <select id="f-stock" name="inStock">
+    <option value="">Tous</option>   <!-- facultatif : sans filtre -->
+    <option value="true">Oui</option>
+    <option value="false">Non</option>
+  </select>
+</div>
+
+    <!-- Genre -->
+    <div class="filters__field filters__field--small">
+      <label for="f-gender">Genre</label>
+      <select id="f-gender" name="gender">
+        <option value="">Tous</option>
+        <option>Homme</option>
+        <option>Femme</option>
+        <option>Unisexe</option>
+        <option>Enfant</option>
+      </select>
+    </div>
+
+    <!-- Tri par prix -->
+    <div class="filters__field filters__field--small">
+      <label for="f-sort">Trier par prix</label>
+      <select id="f-sort" name="sort">
+        <option value="relevance">Pertinence</option>
+        <option value="price-asc">Prix : croissant</option>
+        <option value="price-desc">Prix : décroissant</option>
+      </select>
+    </div>
+
+    <!-- Actions (optionnel) -->
+    <div class="filters__field filters__actions ">
+      <button type="reset" class="btn btn--ghost">Réinitialiser</button>
+      <button type="submit" class="btn btn--primary">Appliquer</button>
+    </div>
+
+  </form>
+</section>
+<section class="products" aria-label="Produits">
+  <div class="products__grid">
+    <!-- Article 4 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="4.jpg"  alt="Article 4">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 4</h3>
+        <div class="product-card__stars" aria-label="4 sur 5">★★★★☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€39.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 5 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="5.png" alt="Article 5">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 5</h3>
+        <div class="product-card__stars" aria-label="5 sur 5">★★★★★</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€29.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 6 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="6.png" alt="Article 6">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 6</h3>
+        <div class="product-card__stars" aria-label="3 sur 5">★★★☆☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€24.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 7 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="7.png" alt="Article 7">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 7</h3>
+        <div class="product-card__stars" aria-label="4 sur 5">★★★★☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€19.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 8 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="8.png" alt="Article 8">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 8</h3>
+        <div class="product-card__stars" aria-label="3 sur 5">★★★☆☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€34.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 9 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="9.png" alt="Article 9">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 9</h3>
+        <div class="product-card__stars" aria-label="4 sur 5">★★★★☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€27.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 10 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="10.png" alt="Article 10">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 10</h3>
+        <div class="product-card__stars" aria-label="5 sur 5">★★★★★</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€49.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 11 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="11.png" alt="Article 11">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 11</h3>
+        <div class="product-card__stars" aria-label="4 sur 5">★★★★☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€22.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 12 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="12.png" alt="Article 12">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 12</h3>
+        <div class="product-card__stars" aria-label="3 sur 5">★★★☆☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€18.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 13 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="13.png" alt="Article 13">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 13</h3>
+        <div class="product-card__stars" aria-label="4 sur 5">★★★★☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€59.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 14 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="14.png" alt="Article 14">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 14</h3>
+        <div class="product-card__stars" aria-label="5 sur 5">★★★★★</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€39.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 15 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="15.png" alt="Article 15">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 15</h3>
+        <div class="product-card__stars" aria-label="4 sur 5">★★★★☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€44.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 16 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="16.png" alt="Article 16">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 16</h3>
+        <div class="product-card__stars" aria-label="3 sur 5">★★★☆☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€14.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 17 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="17.png" alt="Article 17">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 17</h3>
+        <div class="product-card__stars" aria-label="4 sur 5">★★★★☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€34.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 18 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="18.png" alt="Article 18">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 18</h3>
+        <div class="product-card__stars" aria-label="5 sur 5">★★★★★</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€64.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Article 19 -->
+    <a class="product-card" href="#">
+      <div class="product-card__img-wrap">
+        <img src="19.png" alt="Article 19">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__title">Article 19</h3>
+        <div class="product-card__stars" aria-label="4 sur 5">★★★★☆</div>
+        <div class="product-card__row">
+          <span class="product-card__price">€54.99</span>
+          <span class="product-card__sold">1k solds</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+  </main>
+
+<footer class="site-footer" aria-label="Pied de page">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <!-- Col 1 -->
+      <section class="footer-col">
+        <h3 class="footer-title">A propos</h3>
+        <ul class="footer-list">
+          <li><a href="#">be normal</a></li>
+          <li><a href="#">Développement durable</a></li>
+          <li><a href="#">Programme de fidélité be+</a></li>
+          <li><a href="#">Guide d'entretien</a></li>
+          <li><a href="#">Carrières - Rejoins nous</a></li>
+          <li><a href="#">Relation presse</a></li>
+        </ul>
+      </section>
+
+      <!-- Col 2 -->
+      <section class="footer-col">
+        <h3 class="footer-title">Magasins et services</h3>
+        <ul class="footer-list">
+          <li><a href="#">Trouver un magasin</a></li>
+          <li><a href="#">Retours et remboursements</a></li>
+          <li><a href="#">Carte cadeau</a></li>
+        </ul>
+      </section>
+
+      <!-- Col 3 -->
+      <section class="footer-col">
+        <h3 class="footer-title">Aide</h3>
+        <ul class="footer-list">
+          <li><a href="#">Service client</a></li>
+          <li><a href="#">Questions fréquentes</a></li>
+          <li><a href="#">Guide des tailles</a></li>
+        </ul>
+      </section>
+
+      <!-- Col 4 -->
+      <section class="footer-col">
+        <h3 class="footer-title">Service clients</h3>
+
+        <a class="footer-phone" href="tel:+33969323420" aria-label="Appeler le service clients">
+          09 69 32 34 20
+        </a>
+
+        <p class="footer-note">Numéro Cristal. Appel non surtaxé.</p>
+
+        <p class="footer-desc">
+          Notre ligne téléphonique est ouverte du lundi au jeudi au mois d'août de 9h à 18h.
+          Pour toute demande en dehors de ces horaires, merci de privilégier l'e-mail, vos
+          messages seront traités dans les meilleurs délais.
+        </p>
+      </section>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const track = document.querySelector('.carousel__track');
+  const slides = document.querySelectorAll('.carousel__track img');
+  let index = 0;
+
+  function nextSlide() {
+    index = (index + 1) % slides.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+  }
+
+  setInterval(nextSlide, 2500); // every 3 seconds
+
+  
+</script>
+
+
+</body>
+</html>
